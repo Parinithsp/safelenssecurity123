@@ -1,0 +1,23 @@
+SAFELENS - Cybersecurity Awareness Platform
+Mini Project BAD586, Dept. of AI & Data Science, BGS College of Engineering and Technology
+
+EASIEST (no install, no terminal)
+  Double-click SafeLens.html. It opens in your browser and works by itself.
+  When you are online it also checks domains, domain age and sender mail records.
+
+FULL VERSION (adds blocklists, TLS certificate and redirect checks)
+  Windows:    double-click run.bat
+  Mac/Linux:  ./run.sh
+  Then open http://127.0.0.1:5000
+
+WHAT IS INSIDE
+  SafeLens.html      the whole web app in one file
+  static/            the same web app as separate HTML, CSS, JS files
+  app.py             Python web server
+  engine.py          detection rules and risk scoring
+  intel.py           live lookups (DNS, domain age, certificate, redirects, blocklists)
+  emailcheck.py      email header analysis (SPF, DKIM, DMARC)
+  tests/             18 unit tests (python -m unittest discover tests -v)
+  README.md          how every check works, limits and deployment
+
+Results are indicative. No tool can guarantee a link or sender is safe.

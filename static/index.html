@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SafeLens – Cybersecurity Awareness Platform</title>
+<meta name="claude:search" content="SafeLens is a cybersecurity awareness web app. Paste a suspicious message, email or link and it highlights scam signals, gives a Low, Medium or High risk score and safety advice. It also has a scam library on phishing, digital arrest scams and malicious apps, plus a quiz. It has a URL checker, an email sender check, a learn section on how scams work and how to stay safe, a habit checklist and a spatial glass-style interface. Similar to a phishing checker or scam detector.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scene" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><div class="floor"></div></div>
+<div class="wrap">
+<header>
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 6 9v10c0 9 6 15 14 18 8-3 14-9 14-18V9z" fill="var(--brand)"/><circle cx="19" cy="19" r="6" fill="none" stroke="var(--brand-ink)" stroke-width="2.4"/><path d="m23.5 23.5 6 6" stroke="var(--brand-ink)" stroke-width="2.4" stroke-linecap="round"/></svg>SafeLens</div>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-v="check">Check content</button>
+    <button role="tab" data-v="url">URL checker</button>
+    <button role="tab" data-v="learn">Learn</button>
+    <button role="tab" data-v="library">Scam library</button>
+    <button role="tab" data-v="quiz">Quiz</button>
+    <button role="tab" data-v="help">Get help</button>
+    <button role="tab" data-v="about">About project</button>
+  </nav>
+  <button class="theme" id="th" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+
+<section class="view" id="check">
+  <h1>Check it before you act on it.</h1>
+  <p class="lead">Paste a suspicious SMS, email or link. SafeLens highlights the warning signs, scores the risk and tells you what to do next. Your message text stays on your device. Live checks send only domain names to public lookup services.</p>
+  <div class="grid">
+    <div class="panel">
+      <label class="t" for="snd">Sender email address (optional, for emails)</label>
+      <input id="snd" type="text" placeholder="support@sbi-secure-help.com" autocomplete="off" spellcheck="false" style="margin-bottom:14px">
+      <label class="t" for="inp">Message, full email source, or URL</label>
+      <p style="color:var(--muted);font-size:13px;margin:-4px 0 8px">Tip: paste the whole email with its headers (in Gmail, “Show original”) to check SPF, DKIM and DMARC.</p>
+      <textarea id="inp" placeholder="Paste the suspicious content here…"></textarea>
+      <div class="row">
+        <button class="btn" id="go">Analyze</button>
+        <button class="btn ghost" id="clr">Clear</button>
+      </div>
+      <div class="row" style="margin-top:18px"><span style="color:var(--muted);font-size:14px">Try an example:</span>
+        <button class="chip" data-s="0">Digital arrest call</button>
+        <button class="chip" data-s="1">Bank KYC SMS</button>
+        <button class="chip" data-s="2">Fake app link</button>
+        <button class="chip" data-s="3">Normal message</button>
+        <button class="chip" data-s="4">Phishing email</button>
+      </div>
+      <div id="hist" style="margin-top:22px"></div>
+    </div>
+    <div class="panel" id="res" aria-live="polite"><div class="empty">Your risk score and findings will appear here.</div></div>
+  </div>
+</section>
+
+<section class="view" id="url">
+  <h2>URL checker</h2>
+  <p class="lead">Check one link or app download address before you open it. It looks at the protocol, host, domain ending and path.</p>
+  <div class="grid">
+    <div class="panel"><label class="t" for="uin">Link</label>
+      <input id="uin" type="text" placeholder="https://example.com/…" autocomplete="off" spellcheck="false">
+      <div class="row"><button class="btn" id="ugo">Check link</button></div>
+      <div class="row" style="margin-top:18px"><span style="color:var(--muted);font-size:14px">Try an example:</span>
+        <button class="chip" data-u="http://sbi-kyc-verify.xyz/login">Fake bank page</button>
+        <button class="chip" data-u="http://courier-track.click/Track.apk">Fake app file</button>
+        <button class="chip" data-u="https://play.google.com/store/apps/details?id=com.google.android.apps.maps">Play Store link</button></div></div>
+    <div class="panel" id="ures" aria-live="polite"><div class="empty">Your link report will appear here.</div></div>
+  </div>
+</section>
+
+<section class="view" id="learn">
+  <h2>Learn how scams work</h2>
+  <p class="lead">Knowing the playbook is the best protection. Here is why scams succeed and the habits that stop them.</p>
+  <div id="ln"></div>
+</section>
+
+<section class="view" id="library">
+  <h2>Scam library</h2>
+  <p class="lead">The three threats this platform focuses on: how they work, how to spot them and what to do.</p>
+  <div class="cards" id="lib"></div>
+</section>
+
+<section class="view" id="quiz">
+  <h2>Test your instincts</h2>
+  <p class="lead">Nine real-life situations. Pick what you would do.</p>
+  <div class="panel" id="qbox" style="max-width:720px"></div>
+</section>
+
+<section class="view" id="help">
+  <h2>If you have already been scammed</h2>
+  <p class="lead">Speed matters. Money reported within the first hours is far easier to freeze.</p>
+  <div class="alert">Call 1930 (National Cyber Crime Helpline) and report at cybercrime.gov.in right away.</div>
+  <div class="grid">
+    <div class="panel"><h2 style="font-size:20px">First steps</h2>
+      <ul class="tips"><li>Call your bank and ask them to block cards, UPI and net banking.</li><li>Uninstall any app you were asked to install, then turn on airplane mode.</li><li>Change passwords from a clean device and enable two-step login.</li><li>Keep screenshots, numbers, transaction IDs and links as evidence.</li><li>Report the number or sender through Chakshu on the Sanchar Saathi portal.</li></ul></div>
+    <div class="panel"><h2 style="font-size:20px">Useful contacts</h2>
+      <table><tr><th>Who</th><th>Where</th></tr><tr><td>Cyber crime helpline</td><td>1930</td></tr><tr><td>Report online</td><td>cybercrime.gov.in</td></tr><tr><td>Emergency</td><td>112</td></tr><tr><td>Government advisories</td><td>cert-in.org.in</td></tr></table></div>
+  </div>
+</section>
+
+<section class="view" id="about">
+  <h2>About the project</h2>
+  <p class="lead">Mini Project (BAD586), Batch 10. Department of Artificial Intelligence &amp; Data Science, BGS College of Engineering and Technology. Guide: Mrs Sushma M.</p>
+  <div class="grid">
+    <div class="panel"><h2 style="font-size:20px">Methodology</h2>
+      <div class="flow"><div>User Input (Text / URL)</div><div>Preprocessing</div><div>Pattern &amp; Keyword Analysis</div><div>Risk Score Calculation</div><div class="end">Risk Level + Safety Recommendations</div></div>
+      <h2 style="font-size:20px;margin-top:22px">Scope</h2><p>Basic rule-based analysis and awareness. It is not advanced malware detection and cannot guarantee threat identification.</p></div>
+    <div class="panel"><h2 style="font-size:20px">Objectives</h2>
+      <ul class="tips"><li>Identify potential cyber threats in messages and URLs.</li><li>Generate Low, Medium and High risk scores.</li><li>Improve awareness of phishing, digital arrest scams and malicious apps.</li><li>Give preventive recommendations for each warning sign.</li></ul>
+      <h2 style="font-size:20px;margin-top:22px">Team</h2><p>Praahna V, Ibbani HM, Parinith S P, Saleem</p></div>
+  </div>
+  <div class="panel" style="margin-top:20px"><h2 style="font-size:20px">Literature behind each feature</h2>
+    <div style="overflow-x:auto"><table><tr><th>Study</th><th>Supports</th></tr><tr><td>Phishing Website Detection (2023)</td><td>Suspicious URL checking</td></tr><tr><td>Android Malware Detection (2022)</td><td>Malicious app awareness</td></tr><tr><td>Social Engineering Attacks (2025)</td><td>Digital arrest scam awareness</td></tr><tr><td>Deep Learning for Phishing Detection (2022)</td><td>Phishing identification</td></tr></table></div>
+    <h4 style="margin:18px 0 4px">References</h4>
+    <ul class="tips"><li>Safi, A., &amp; Singh, S. (2023). A systematic literature review on phishing website detection techniques. Journal of King Saud University – Computer and Information Sciences.</li><li>Ministry of Home Affairs, Government of India. Digital Arrest Scam Alert, 2024.</li><li>CERT-In. Digital Safety Compass Handbook.</li><li>CERT-In. Preventing Online Scams, 2024.</li></ul></div>
+</section>
+
+<footer>SafeLens is an awareness tool that combines rule-based analysis with live lookups when its Python backend is running. Scores are indicative only and cannot guarantee that content is safe or malicious. When in doubt, hang up and verify through an official channel. Mini project, Dept. of AI &amp; Data Science, BGS College of Engineering and Technology.</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
